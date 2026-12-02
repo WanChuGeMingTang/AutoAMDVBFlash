@@ -106,8 +106,6 @@ three folders; type the index to pin it into `flasher.txt`, or `0` to go back to
 | `Please REBOOT ...` after flashing | normal. **Reboot and flash once more** - both SPIROM partitions need one pass each |
 
 **Do I need Safe Mode?** No. The tool has supported flashing with the AMD driver installed since 5.0.572.
-What actually matters: reboot before flashing, close GPU monitoring/overclocking tools, and flash twice
-(rebooting in between).
 
 ## Disclaimer
 
