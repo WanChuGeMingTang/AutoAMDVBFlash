@@ -13,8 +13,6 @@ saves the VBIOS into `vbios_backups\`, then reports the flasher's own refusal me
 
 ## What it solves
 
-The original portable package hard-coded one flasher build and broke as soon as the folder was renamed. This script removes those limits:
-
 - **No hard-coded flasher** - any `amdvbflash*.exe` in the folder works; the highest version in the file name wins
 - **The folder can be renamed or moved anywhere** - spaces, parentheses and non-ASCII paths are tested; the UAC relaunch no longer depends on a `.lnk`
 - **Drop the `.rom` from anywhere** - Chinese names, spaces and `&` all work
