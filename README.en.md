@@ -39,3 +39,84 @@ AutoAMDVBFlash\
 > `driver\` folder holds AMD's signed driver, so neither is redistributed here. Take them from the AMD
 > package, from a portable package you already have, or from your own backup, and put them into
 > `Software\` and `driver\`.
+
+## Before you flash (RX 7000 / 9000)
+
+**Two SPIROM partitions - each needs one pass.** RX 7000 / 9000 cards have two SPIROM partitions. Seeing `Please REBOOT the System` after one pass is **normal** - **reboot and flash once more; both SPIROM partitions need one pass each**. A single pass writes only one partition; the other stays old.
+
+Two passes with a reboot in between is routine, not a failure.
+
+**If something goes wrong**: if the flasher keeps reporting a version or partition mismatch, or the flash does not take effect, you may need **amdvbflash V5.0.905 or newer** and **two passes (rebooting in between)** to rewrite both SPIROM partitions. Use `Choose-Flasher.bat` to pin version 905 or newer.
+
+**Setup tips** (the script itself handles non-ASCII paths and spaces, but AMD's flasher is pickier - following these is safest):
+
+- Put the tool in the **root of a non-system drive**, e.g. `D:\AutoAMDVBFlash\`
+- **Avoid Chinese characters in folder names** - rename the folder even if your ready-to-run package unpacked with a Chinese name
+- **Avoid spaces in the `.rom` file name**
+- Seat the card in the motherboard's **first PCI-e slot**; otherwise it may not be detected
+
+## Quick start
+
+1. Put your `amdvbflash*.exe` into `Software\` (any 5.x build, several are fine)
+2. Put the `driver\` files in place (`amdtools.inf`, `AmdTools64.sys`, `Amdtools.cat`, `devcon64.exe`, `admin_*.bat`)
+3. Double-click `AutoAMDVBFlash.bat` - the VBIOS is backed up into `vbios_backups\`
+4. To flash: drop a `.rom` onto the `AutoAMDVBFlash.bat` icon
+
+![Drop the .rom onto the script icon](docs/drag-drop.png)
+
+*Backup = double-click. Flash = drag a `.rom` from any folder onto the script icon and release on "Open".*
+
+## Usage
+
+### Backup
+
+Double-click the script, or run it from an already elevated console. Backup files are named like
+`Navi23_<time>_bus03_pn<BIOS P/N>.S02.rom`, and `flasher_out.log` keeps the raw output of the flasher.
+
+![Backups in the vbios_backups folder](docs/en-backups.png)
+
+*Every run leaves a 1 MB VBIOS image plus `flasher_out.log` in `vbios_backups\`*
+
+### Force flash
+
+Drop the `.rom` onto the script: it backs up first, then flashes. When the flasher refuses the image,
+the script repeats the flasher's own wording, explains the risk and waits for a confirmation:
+
+![Typing Y at the confirmation prompt](docs/en-confirm-y.png)
+
+*Typing `Y` starts the forced flash; anything else aborts and the card is left untouched*
+
+### Choosing a flasher version
+
+Run `Choose-Flasher.bat` (English) or `选择刷写器.bat` (Chinese). Both list every `amdvbflash*.exe` found in the
+three folders; type the index to pin it into `flasher.txt`, or `0` to go back to automatic (highest version).
+
+![Version picker listing every flasher found, with the automatic one marked](docs/version-picker-en.png)
+
+### Search order
+
+① script folder → ② `.\Software` → ③ `..\Software`. The first folder that contains a flasher wins.
+
+## FAQ
+
+| Symptom | Meaning / action |
+|---|---|
+| `0xA00003FF PartNumber mismatch` | cross-model image; the script asks for `Y` and retries with `-fp` |
+| `0xA00003FE SSID mismatch` | cross-brand image; `-fs` is not passed, so the confirmed retry is still refused - use an image for this brand |
+| `0xA00003FC Same IFWI image already flashed` | the image equals the one on the card; `Y` re-flashes with `-fa` (second partition) |
+| `The AMD Special Tools Driver ... not installed` | `driver\` is missing or failed to load; the script loads it automatically, check the window |
+| `Please REBOOT ...` after flashing | normal. **Reboot and flash once more** - both SPIROM partitions need one pass each |
+
+**Do I need Safe Mode?** No. The tool has supported flashing with the AMD driver installed since 5.0.572.
+What actually matters: reboot before flashing, close GPU monitoring/overclocking tools, and flash twice
+(rebooting in between).
+
+## Disclaimer
+
+Flashing a GPU BIOS can **brick the card**, especially when mixing brands or models. The author takes no
+responsibility for any damage. Make sure you have an iGPU or a second GPU for recovery, and keep a copy of
+the original VBIOS. Every forced flash in this script requires an explicit `Y`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
