@@ -64,7 +64,7 @@ Two passes with a reboot in between is routine, not a failure.
 
 **Setup tips** (the script itself handles non-ASCII paths and spaces, but AMD's flasher is pickier - following these is safest):
 
-- Put the tool in the **root of a non-system drive**, e.g. `D://AutoAMDVBFlash//`
+- Put the tool in the **root of a non-system drive**, e.g. `D:\AutoAMDVBFlash\`
 - **Avoid Chinese characters in folder names** - rename the folder even if your ready-to-run package unpacked with a Chinese name
 - **Avoid spaces in the `.rom` file name**
 - Seat the card in the motherboard's **first PCI-e slot**; otherwise it may not be detected
