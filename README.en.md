@@ -54,6 +54,21 @@ If you only want the scripts, download the scripts-only archive from
 > property (some flasher builds are third-party modifications, owned by their authors) and are **not
 > covered by this project's MIT license**. Use them at your own risk.
 
+## Before you flash (RX 7000 / 9000)
+
+**Two SPIROM partitions - each needs one pass.** RX 7000 / 9000 cards have two SPIROM partitions. Seeing `Please REBOOT the System` after one pass is **normal** - **reboot and flash once more; both SPIROM partitions need one pass each**. A single pass writes only one partition; the other stays old.
+
+Two passes with a reboot in between is routine, not a failure.
+
+**If something goes wrong**: if the flasher keeps reporting a version or partition mismatch, or the flash does not take effect, you may need **amdvbflash V5.0.905 or newer** and **two passes (rebooting in between)** to rewrite both SPIROM partitions. Use `Choose-Flasher.bat` to pin version 905 or newer.
+
+**Setup tips** (the script itself handles non-ASCII paths and spaces, but AMD's flasher is pickier - following these is safest):
+
+- Put the tool in the **root of a non-system drive**, e.g. `D://AutoAMDVBFlash//`
+- **Avoid Chinese characters in folder names** - rename the folder even if your ready-to-run package unpacked with a Chinese name
+- **Avoid spaces in the `.rom` file name**
+- Seat the card in the motherboard's **first PCI-e slot**; otherwise it may not be detected
+
 ## Quick start
 
 1. Put your `amdvbflash*.exe` into `Software\` (any 5.x build, several are fine)
