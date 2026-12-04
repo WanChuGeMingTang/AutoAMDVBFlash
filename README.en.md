@@ -105,7 +105,21 @@ three folders; type the index to pin it into `flasher.txt`, or `0` to go back to
 | `The AMD Special Tools Driver ... not installed` | `driver\` is missing or failed to load; the script loads it automatically, check the window |
 | `Please REBOOT ...` after flashing | normal. **Reboot and flash once more** - both SPIROM partitions need one pass each |
 
-**Do I need Safe Mode?** No. The tool has supported flashing with the AMD driver installed since 5.0.572.
+**Do I need Safe Mode?** Not for normal flashing. The tool has supported flashing with the AMD driver installed since 5.0.572.
+But after a **bricked** flash, use Safe Mode to write the firmware back - see "Bricked card - recovery" below.
+
+## Bricked card - recovery
+
+If the card no longer lights up, Device Manager shows an error, or the script says `no AMD GPU/APU detected`
+(the flasher lists no adapter at all):
+
+1. Reboot into **Safe Mode** (display on the iGPU or another working card) and run this script to flash the
+   firmware back. After a brick the AMD driver interferes with detection; only in Safe Mode can the flasher
+   reach the SPIROM directly.
+2. For recovery prefer `amdvbflash_5.0.879_mod_v2.1` or `amdvbflash_5.0.905_mod_v2` (pin the build with
+   `Choose-Flasher.bat` / `选择刷写器.bat`).
+3. After flashing back, reboot, confirm the card works, then **flash once more** as usual
+   (two SPIROM partitions, one pass each).
 
 ## Disclaimer
 
