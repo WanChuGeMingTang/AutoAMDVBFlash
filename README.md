@@ -19,6 +19,13 @@
 - **同镜像可重刷**：`Same IFWI image already flashed` 时询问是否用 `-fa` 重刷，用来写第二个 SPIROM 分区
 - **中英双版本**：`AutoAMDVBFlash.bat`（中文，GBK）与 `AutoAMDVBFlash-EN.bat`（英文，纯 ASCII，任意代码页可用）
 
+## V1.03 新特性
+
+- **多显卡 / 核显环境**：按 `amdvbflash -i` 列表选择目标显卡，不再写死 0 号卡
+- **救砖续刷**：备份失败但已拖入 ROM 时，警告后继续刷写，不再中途退出
+- **运行日志**：`logs\` 记录 ROM 传入、适配器选择与刷写器输出
+- **一键反馈**：`反馈错误.bat` / `Report-Error.bat` 打包日志，方便反馈问题
+
 ## 目录结构
 
 ```
@@ -27,9 +34,12 @@ AutoAMDVBFlash\
 ├─ AutoAMDVBFlash-EN.bat     主脚本（英文，纯 ASCII）
 ├─ 选择刷写器.bat             选版本（中文提示）
 ├─ Choose-Flasher.bat        选版本（英文提示）
+├─ 反馈错误.bat               打包日志用于反馈（中文提示）
+├─ Report-Error.bat          打包日志用于反馈（英文提示）
 ├─ Software\                 放 amdvbflash*.exe        ← 需自备
 ├─ driver\                   AmdTools 驱动及加载脚本    ← 需自备
-└─ vbios_backups\            备份产物（运行后生成）
+├─ vbios_backups\            备份产物（运行后生成）
+└─ logs\                     运行日志（运行后生成）
 ```
 
 > **本仓库只包含脚本**。`amdvbflash*.exe` 是 AMD 的闭源工具，`driver\` 里是 AMD 签名的驱动，
