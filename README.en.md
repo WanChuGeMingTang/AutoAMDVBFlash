@@ -20,6 +20,13 @@ saves the VBIOS into `vbios_backups\`, then reports the flasher's own refusal me
 - **Re-flash the same image** - on `Same IFWI image already flashed` it asks for `Y` and re-flashes with `-fa`, which is how the second SPIROM partition gets written
 - **Two builds** - `AutoAMDVBFlash.bat` (Chinese, GBK) and `AutoAMDVBFlash-EN.bat` (English, pure ASCII, runs on any code page)
 
+## What's new in V1.03
+
+- **Multi-GPU / iGPU setups** - pick the target card from the `amdvbflash -i` list instead of hard-coding adapter 0
+- **Recovery flash** - if the backup fails but a ROM was dropped, the script warns and continues flashing instead of stopping
+- **Run logs** - `logs\` records the ROM path, adapter selection and the flasher output
+- **One-click bug report** - `反馈错误.bat` / `Report-Error.bat` packs the logs for feedback
+
 ## Folder layout
 
 ```
@@ -28,9 +35,12 @@ AutoAMDVBFlash\
 ├─ AutoAMDVBFlash-EN.bat     main script (English, pure ASCII)
 ├─ 选择刷写器.bat             version picker (Chinese prompts)
 ├─ Choose-Flasher.bat        version picker (English prompts)
+├─ 反馈错误.bat               log packer for bug reports (Chinese prompts)
+├─ Report-Error.bat          log packer for bug reports (English prompts)
 ├─ Software\                 put amdvbflash*.exe here        <- bring your own
 ├─ driver\                   AmdTools driver + loader scripts <- bring your own
-└─ vbios_backups\            output (created on first run)
+├─ vbios_backups\            output (created on first run)
+└─ logs\                     run logs (created on first run)
 ```
 
 > **This repository contains scripts only.** `amdvbflash*.exe` is AMD's closed-source tool and the
